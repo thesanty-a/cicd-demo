@@ -17,7 +17,6 @@ permissions:
 
 jobs:
   plan:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -51,7 +50,6 @@ jobs:
           path: ${{ env.TF_WORKING_DIR }}/plan.tfplan
 
   apply:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     needs: plan
     permissions:
